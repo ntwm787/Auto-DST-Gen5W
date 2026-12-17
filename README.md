@@ -1,6 +1,6 @@
 # Gen5W Auto DST
 
-**Version 3 � standalone NEMESIS port of [Cabinwright Tweaks auto-dst](https://github.com/cabinwright/tweaks), by hazptr / Cabinwright.**
+**Version 3 — standalone NEMESIS port of [Cabinwright Tweaks auto-dst](https://github.com/cabinwright/tweaks), by hazptr / Cabinwright.**
 
 The port uses the head unit's selected factory UTC-offset timezone and the upstream US/Canada daylight saving time rule. It is not restricted to Pacific time.
 
@@ -58,6 +58,8 @@ Inspected setup: **2023 Hyundai IONIQ 5 SEL**, US Gen5W, Android **4.4.2 / API 1
 
 The factory Binder interface was independently inspected on the reference vehicle. Installation now checks for `com.hkmc.micom.time` with descriptor `com.hkmc.time.ITimePolicyService` and a recognized boolean response to its read-only DST query. It does not read, hash or modify either factory ODEX file. The selected factory timezone and configured rule must also be readable. A successful read establishes eligibility to try the package; it does not prove that the setter or seasonal transition works on every build. Other Gen5W vehicles exposing the same interface may also pass these checks, but are not universally certified compatible.
 
+Community-tested on **Kia EV6 Gen5W (`CVEV`, firmware `260507`)**. [biscober’s field report](https://github.com/ntwm787/Auto-DST-Gen5W/pull/3) documents successful USB installation and an infotainment clock correction after manually overriding the factory DST checkbox. V3 checks the factory time-service interface and reads the current DST state, so this build needs no firmware-specific checksum entry.
+
 Tested and reported working by multiple users. The package is not restricted to the reference vehicle or its firmware. Host tests also cover timezone-specific transitions and interface eligibility checks. These reports do not establish compatibility with every Gen5W build.
 
 The service does not wake the car. It checks again once the head unit is running and the factory time source is ready. Compatibility is checked through the available time-service interface rather than a firmware or model-year allowlist.
@@ -75,6 +77,7 @@ Service log: `/data/nemesis/logs/gen5w.auto-dst/dst.log`.
 ## Credits and licenses
 
 - **hazptr / Cabinwright:** original Auto DST implementation, [cabinwright/tweaks](https://github.com/cabinwright/tweaks), ported from revision `c593aa1dc115f2596554e94f9a5363052bb29202`.
+- **biscober:** Kia EV6 `260507` compatibility testing and documentation.
 - **ntwm787 and KeyBORD contributors:** standalone port packaging, startup/interface checks, configuration and diagnostics.
 - **xwtk and NEMESIS contributors:** [hmg_nemesis](https://github.com/xwtk/hmg_nemesis), the separately obtained execution and service framework.
 

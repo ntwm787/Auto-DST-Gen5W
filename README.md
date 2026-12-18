@@ -24,7 +24,7 @@ Choose `Gen5W Auto DST V3 USB.zip` for USB-root installation, or `Gen5W Auto DST
 1. Park the car. Uninstall any previous Auto DST package through NEMESIS before installing this renamed package. Have a working NEMESIS installation and save a separate copy of existing USB files with the same names.
 2. Extract the **outer installer ZIP** directly to USB root.
 3. **Keep `packages/gen5w.auto-dst.zip` intact in the supplied `packages` folder.** Do not extract, rename or move the inner ZIP.
-4. With the head unit running normally, follow the NEMESIS USB installation flow and confirm installation/update. The installed package appears under **My Packages**. The package is named **Gen5W Auto DST**.
+4. With the head unit running normally, follow the NEMESIS USB installation flow and confirm installation/update. The installed package appears under **My Packages**. The package is named **Gen5W Auto DST V3**.
 5. Keep factory automatic time enabled and choose the factory timezone for your location. Startup waits for the factory time source and for manual time override to be inactive.
 
 The package ID is `gen5w.auto-dst`, with service `gen5w.auto-dst/dst`. Before installing this renamed package, uninstall the previous Auto DST package through NEMESIS so only one automatic clock service runs. Uninstalling leaves the current factory DST setting in place.

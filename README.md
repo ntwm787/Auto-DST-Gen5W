@@ -74,7 +74,7 @@ The service does not wake the car. It checks again once the head unit is running
 - **Install refused:** send the exact message. The required time service, its readable state, selected timezone or configuration may be unavailable; include the exact failure text.
 - **Wrong time or no correction:** check automatic time, selected factory timezone, configured rule and the service log. Do not change the vehicle's date to simulate a transition.
 - **Startup wait only:** check the service status; a startup message is not evidence of continued operation.
-- **Need manual control:** stop `gen5w.auto-dst/dst` or uninstall **Gen5W Auto DST** through NEMESIS. The current factory DST selection stays in place; change it manually afterward if needed.
+- **Need manual control:** stop `gen5w.auto-dst/dst` or uninstall **Gen5W Auto DST V3** through NEMESIS. The current factory DST selection stays in place; change it manually afterward if needed.
 
 Service log: `/data/nemesis/logs/gen5w.auto-dst/dst.log`.
 

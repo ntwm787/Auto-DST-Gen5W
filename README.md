@@ -10,6 +10,8 @@ The port uses the head unit's selected factory UTC-offset timezone and the upstr
 
 V3 uses descriptor format `1.1` with numeric `package-version=3.0.0`, the current `type=service` key, and package-list descriptions. The package uses the geographic-neutral ID `gen5w.auto-dst`. There are no new model, year, firmware or checksum restrictions; the runtime time-service checks remain. DST calculation and factory-setting logic are unchanged.
 
+NEMESIS 16.2 rejected V2’s package manifest because its `version` field contained `2.0-experimental`. V3 already addresses this by using `version=1.1` for the manifest format and `package-version=3.0.0` for the package release. [adman234’s report in PR #4](https://github.com/ntwm787/Auto-DST-Gen5W/pull/4)
+
 Use the **USB installer** for the USB-root extraction instructions below. The separate **Package ZIP** contains `NEMESIS.data` directly at archive root for NEMESIS package-import or store workflows; do not extract it onto USB as an execution script. NEMESIS itself is not bundled.
 
 Built against the [current NEMESIS package documentation](https://github.com/xwtk/hmg_nemesis/blob/main/04-Packages.md). This update changes package metadata for the updated NEMESIS format; the working DST calculation and factory-control logic are unchanged.
@@ -79,6 +81,7 @@ Service log: `/data/nemesis/logs/gen5w.auto-dst/dst.log`.
 ## Credits and licenses
 
 - **hazptr / Cabinwright:** original Auto DST implementation, [cabinwright/tweaks](https://github.com/cabinwright/tweaks), ported from revision `c593aa1dc115f2596554e94f9a5363052bb29202`.
+- **adman234:** identified the NEMESIS 16.2 manifest validation issue and proposed the V2 fix in [PR #4](https://github.com/ntwm787/Auto-DST-Gen5W/pull/4).
 - **gdonaldson1676:** patched V2 installation testing and report for IONIQ 5 firmware `260903`.
 - **biscober:** Kia EV6 `260507` compatibility testing and documentation.
 - **ntwm787 and KeyBORD contributors:** standalone port packaging, startup/interface checks, configuration and diagnostics.
